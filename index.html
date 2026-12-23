@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Neda Bouguenna</title>
+<meta name="description" content="Portfolio de Neda Bouguenna : projets en informatique, conception 3D (SolidWorks), programmation Arduino, impression 3D et machine virtuelle Linux.">
+<meta name="author" content="Neda Bouguenna">
+<meta name="theme-color" content="#1b2430">
+<meta property="og:title" content="Portfolio — Neda Bouguenna">
+<meta property="og:description" content="Projets en informatique, conception 3D et ingénierie.">
+<meta property="og:image" content="s-01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2430'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23e85d1c' text-anchor='middle'%3ENB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f3f6;--ink:#1b2430;--muted:#5d6778;--band:#1b2430;--acc:#e85d1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",Calibri,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"Red Hat Display",Arial,sans-serif;line-height:1.05;margin:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:clamp(28px,6vw,56px) 16px clamp(24px,5vw,44px)}
+header .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,40px);align-items:center}
+header p.k{color:var(--acc);font-weight:600;margin:0 0 10px}
+header h1{font-size:clamp(34px,6vw,54px)}
+header p.s{color:#c9d6ea;font-size:clamp(16px,2.2vw,19px);margin:14px 0 22px;max-width:36ch}
+header .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:600}
+header .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header .cover{border:0;padding:0;background:none;display:block;width:100%}
+header .cover img{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}header .cover{order:-1}}
+</style>
+<header>
+  <div class="in">
+    <div>
+      <p class="k">Portfolio</p>
+      <h1>Neda Bouguenna</h1>
+      <p class="s">Mes projets en informatique, conception 3D et ingénierie : maquettes, prototypes et machine virtuelle Linux.</p>
+      <button class="btn" id="start" type="button">▶ Voir en diaporama</button>
+    </div>
+    <button class="cover" type="button" data-n="1" aria-label="Ouvrir la couverture en grand">
+      <img src="s-01.jpg" alt="Couverture du portfolio" width="1800" height="1013">
+    </button>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--band);border-top:1px solid #2b3644}
+nav .scroll{max-width:1240px;margin:0 auto;display:flex;gap:6px;padding:8px 16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--acc);outline:none}
+</style>
+<nav aria-label="Projets"><div class="scroll" id="nav"></div></nav>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:16px 16px 56px}
+section{margin-top:clamp(24px,4vw,40px)}
+section h2{font-size:clamp(24px,4vw,36px);margin-bottom:6px}
+section p.d{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,2vw,24px);max-width:1040px}
+.slide{border:0;padding:0;background:none;display:block;width:100%;border-radius:12px;position:relative}
+.slide img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 4px 18px rgba(27,36,48,.14);aspect-ratio:1800/1013;background:#dfe3e9}
+.slide:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.slide .zoom{position:absolute;right:10px;bottom:10px;background:rgba(27,36,48,.8);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+@media(hover:hover){.slide .zoom{opacity:0;transition:opacity .2s}.slide:hover .zoom,.slide:focus-visible .zoom{opacity:1}}
+.tip{display:none;margin:0 0 12px;color:var(--muted);font-size:14px}
+@media(max-width:760px){.tip{display:block}}
+</style>
+<main id="main"></main>
+
+<style>
+#viewer{position:fixed;inset:0;z-index:50;background:#0d1117;display:none;flex-direction:column;color:#fff}
+#viewer.open{display:flex}
+#viewer .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+#viewer .bar span{flex:1;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#viewer .ic{width:44px;height:44px;border:0;border-radius:999px;background:#1f2733;color:#fff;font-size:20px;display:grid;place-items:center}
+#viewer .ic:focus-visible{outline:3px solid var(--acc)}
+#track{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#track::-webkit-scrollbar{display:none}
+#track figure{flex:0 0 100%;height:100%;margin:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:8px}
+#track img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px}
+#viewer .foot{display:flex;justify-content:center;gap:12px;padding:8px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#viewer .foot .ic{width:auto;padding:0 18px;font-size:16px;font-weight:600}
+#viewer .hint{text-align:center;color:#9aa3b2;font-size:13px;margin:0;padding:0 12px}
+@media(orientation:landscape) and (max-height:500px){#viewer .foot,#viewer .hint{display:none}#viewer .bar{position:absolute;top:0;right:0;left:0;z-index:2;justify-content:flex-end}#vtitle{display:none}#track figure{padding:0}}
+@media(orientation:landscape),(min-width:761px){#viewer .hint{display:none}}
+</style>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Diaporama">
+  <div class="bar">
+    <span id="vtitle"></span>
+    <button class="ic" id="close" type="button" aria-label="Fermer">✕</button>
+  </div>
+  <div id="track"></div>
+  <p class="hint">Astuce : tourne ton téléphone pour voir la diapositive en grand.</p>
+  <div class="foot">
+    <button class="ic" id="prev" type="button" aria-label="Diapositive précédente">←</button>
+    <button class="ic" id="count" type="button" tabindex="-1" aria-live="polite">1 / 23</button>
+    <button class="ic" id="next" type="button" aria-label="Diapositive suivante">→</button>
+  </div>
+</div>
+
+<script>
+{
+  const parts = [
+    { id: "sommaire", t: "Sommaire", d: "Les quatre projets présentés et les compétences.", s: [2] },
+    { id: "maison", t: "Maison californienne", d: "Analyse SysML, chatière connectée, plans, maquette 3D et domotique.", s: [3, 4, 5, 6, 7, 8] },
+    { id: "enceinte", t: "Support d'enceinte", d: "De l'idée au croquis, conception SolidWorks et impression 3D au FabLab.", s: [9, 10, 11, 12, 13, 14] },
+    { id: "pieces", t: "Pièces SolidWorks", d: "Galerie de pièces modélisées.", s: [15] },
+    { id: "vm", t: "Machine virtuelle", d: "Poste de travail Ubuntu sous VirtualBox, installations en ligne de commande.", s: [16, 17, 18, 19, 20] },
+    { id: "competences", t: "Logiciels et compétences", d: "Les outils utilisés et ce que ces projets m'ont appris.", s: [21, 22, 23] }
+  ];
+  const alts = ["", "Couverture", "Sommaire", "Projet Maison californienne", "Mon rôle dans le projet", "Diagramme des cas d'utilisation", "Diagramme des exigences", "Chatière : modélisation 3D", "Chatière : programmation", "Projet Support d'enceinte murale", "De l'idée au croquis", "Maquettes numériques sur SolidWorks", "Fabrication au FabLab", "Résultat : le support assemblé", "Bilan du projet", "Pièces modélisées sur SolidWorks", "Projet Machine virtuelle", "Création de la machine virtuelle", "Installation d'Ubuntu", "Les applications installées", "Résoudre les problèmes en ligne de commande", "Logiciels et outils utilisés", "Compétences développées", "Merci pour votre attention"];
+  const total = alts.length - 1;
+  const pad = n => String(n).padStart(2, "0");
+  const pic = (n, lazy) => `<img src="s-${pad(n)}.jpg" alt="${alts[n]}" loading="${lazy ? "lazy" : "eager"}" decoding="async" width="1800" height="1013">`;
+
+  document.getElementById("nav").innerHTML = parts.map(p => `<a href="#${p.id}">${p.t}</a>`).join("");
+  document.getElementById("main").innerHTML =
+    `<p class="tip">Touche une diapositive pour l'afficher en grand.</p>` +
+    parts.map(p => `
+    <section id="${p.id}">
+      <h2>${p.t}</h2>
+      <p class="d">${p.d}</p>
+      <div class="grid">
+        ${p.s.map(n => `<button class="slide" type="button" data-n="${n}" aria-label="Agrandir : ${alts[n]}">${pic(n, n > 4)}<span class="zoom">Agrandir</span></button>`).join("")}
+      </div>
+    </section>`).join("");
+
+  // Slideshow viewer
+  const viewer = document.getElementById("viewer");
+  const track = document.getElementById("track");
+  const count = document.getElementById("count");
+  const vtitle = document.getElementById("vtitle");
+  let built = false, cur = 1, opener = null;
+
+  const build = () => {
+    track.innerHTML = Array.from({ length: total }, (_, i) =>
+      `<figure><img src="s-${pad(i + 1)}.jpg" alt="${alts[i + 1]}" loading="lazy" decoding="async"></figure>`).join("");
+    built = true;
+  };
+  const show = n => {
+    cur = Math.max(1, Math.min(total, n));
+    count.textContent = `${cur} / ${total}`;
+    vtitle.textContent = alts[cur];
+  };
+  const goTo = (n, smooth) => {
+    n = Math.max(1, Math.min(total, n));
+    track.children[n - 1].scrollIntoView({ behavior: smooth ? "smooth" : "auto", inline: "center", block: "nearest" });
+    show(n);
+  };
+  const open = (n, from) => {
+    if (!built) build();
+    opener = from || null;
+    viewer.classList.add("open");
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => goTo(n, false));
+    document.getElementById("close").focus();
+  };
+  const close = () => {
+    viewer.classList.remove("open");
+    document.body.style.overflow = "";
+    if (opener) opener.focus();
+  };
+
+  track.addEventListener("scroll", () => {
+    const n = Math.round(track.scrollLeft / track.clientWidth) + 1;
+    if (n !== cur) show(n);
+  }, { passive: true });
+  window.addEventListener("resize", () => { if (viewer.classList.contains("open")) goTo(cur, false); });
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-n]");
+    if (b) open(Number(b.dataset.n), b);
+  });
+  document.getElementById("start").addEventListener("click", e => open(1, e.currentTarget));
+  document.getElementById("close").addEventListener("click", close);
+  document.getElementById("prev").addEventListener("click", () => goTo(cur - 1, true));
+  document.getElementById("next").addEventListener("click", () => goTo(cur + 1, true));
+  document.addEventListener("keydown", e => {
+    if (!viewer.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") { e.preventDefault(); goTo(cur + 1, true); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(cur - 1, true); }
+  });
+}
+</script>
+</body>
+</html>
